@@ -899,9 +899,12 @@ h1, h2, h3, h4, h5, h6 {
   fill: #fef3c7;
 }
 
-.floating-blessing-card .badge-text h4 {
+.floating-blessing-card .badge-text h4,
+.floating-blessing-card .badge-text .badge-title {
   font-size: 0.9rem;
+  font-weight: 700;
   color: #78350f;
+  margin: 0;
 }
 
 .floating-blessing-card .badge-text p {
@@ -1401,8 +1404,10 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.95rem;
 }
 
+.pillar-content h3,
 .pillar-content h4 {
   font-size: 1.08rem;
+  font-weight: 700;
   color: #78350f;
   margin-bottom: 4px;
 }
@@ -1826,9 +1831,12 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 2px 8px rgba(180, 83, 9, 0.2);
 }
 
+.author-meta h3,
 .author-meta h4 {
   font-size: 0.98rem;
+  font-weight: 700;
   color: #1c120c;
+  margin: 0;
 }
 
 .author-meta p {
@@ -1988,14 +1996,17 @@ h1, h2, h3, h4, h5, h6 {
   gap: 10px;
 }
 
+.footer-col h3,
 .footer-col h4 {
   font-size: 1.08rem;
+  font-weight: 700;
   color: #E5C158;
   margin-bottom: 20px;
   position: relative;
   padding-bottom: 8px;
 }
 
+.footer-col h3::after,
 .footer-col h4::after {
   content: '';
   position: absolute;

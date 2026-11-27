@@ -37,7 +37,9 @@ function initStarfield() {
   const ctx = canvas.getContext('2d');
   let animationFrameId;
   let stars = [];
-  const numStars = 95;
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.innerWidth < 768;
+  const numStars = isMobile ? 28 : 80;
 
   function resizeCanvas() {
     canvas.width = window.innerWidth;
@@ -59,7 +61,23 @@ function initStarfield() {
     }
   }
 
+  function drawStaticStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let star of stars) {
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      ctx.fillStyle = star.isGold 
+        ? `rgba(212, 175, 55, ${Math.max(0.1, star.alpha * 0.55)})` 
+        : `rgba(16, 42, 67, ${Math.max(0.06, star.alpha * 0.35)})`;
+      ctx.fill();
+    }
+  }
+
   function animateStars() {
+    if (document.hidden) {
+      animationFrameId = requestAnimationFrame(animateStars);
+      return;
+    }
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let star of stars) {
       star.alpha += star.twinkleSpeed;
@@ -76,9 +94,14 @@ function initStarfield() {
     animationFrameId = requestAnimationFrame(animateStars);
   }
 
-  window.addEventListener('resize', resizeCanvas);
+  window.addEventListener('resize', resizeCanvas, { passive: true });
   resizeCanvas();
-  animateStars();
+
+  if (prefersReducedMotion) {
+    drawStaticStars();
+  } else {
+    animateStars();
+  }
 }
 
 /* ==========================================================================
