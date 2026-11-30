@@ -815,5 +815,24 @@
         "priority":  "0.80",
         "changefreq":  "monthly",
         "schemaType":  "Service"
+    },
+    {
+        "id":  "foreign-settlement-kundli",
+        "file":  "blog/foreign-settlement-in-kundli.html",
+        "name":  "Foreign Settlement in Kundli (विदेश यात्रा व सैटलमेंट योग)",
+        "category":  "article",
+        "url":  "https://divyadrishtiastroai.in/blog/foreign-settlement-in-kundli.html",
+        "canonical":  "https://divyadrishtiastroai.in/blog/foreign-settlement-in-kundli.html",
+        "title":  "Foreign Settlement in Kundli: 7 Astrological Signs of Living Abroad",
+        "description":  "Discover 7 important Vedic astrology factors that may indicate foreign travel, overseas career opportunities and settlement abroad. Understand the role of the 12th house, Rahu, planetary combinations and Dasha.",
+        "keywords":  "Foreign Settlement in Kundli, Foreign Travel Yog in Kundli, Foreign Settlement Astrology, Foreign Travel Prediction by Date of Birth, 12th House in Astrology, Foreign Job Yog in Kundli, Abroad Settlement Yog, Vedic Astrology for Foreign Travel, Rahu in Foreign Settlement, Kundli for Foreign Settlement",
+        "ogTitle":  "Foreign Settlement in Kundli: 7 Astrological Signs of Living Abroad",
+        "ogDescription":  "Discover 7 important Vedic astrology factors that indicate foreign travel, overseas career opportunities and settlement abroad. Understand the 12th house, Rahu, and Dasha.",
+        "ogImage":  "https://divyadrishtiastroai.in/images/foreign-settlement-kundli.jpg",
+        "twitterCard":  "summary_large_image",
+        "robots":  "index, follow",
+        "priority":  "0.90",
+        "changefreq":  "weekly",
+        "schemaType":  "Article"
     }
 ]

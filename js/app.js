@@ -19,12 +19,19 @@ document.addEventListener('DOMContentLoaded', () => {
    ========================================================================== */
 function initDrishtiChatLoader() {
   if (window.DrishtiChat) return;
-  if (!document.getElementById('drishti-chat-script')) {
+  const loadScript = () => {
+    if (window.DrishtiChat || document.getElementById('drishti-chat-script')) return;
     const s = document.createElement('script');
     s.id = 'drishti-chat-script';
     s.src = 'js/drishti-chat.js';
     s.defer = true;
     document.head.appendChild(s);
+  };
+
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(() => setTimeout(loadScript, 1200), { timeout: 3500 });
+  } else {
+    setTimeout(loadScript, 2000);
   }
 }
 

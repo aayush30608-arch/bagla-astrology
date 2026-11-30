@@ -1145,74 +1145,81 @@ For in-depth Kundli reading, Dosh Nivaran, or sacred Maa Baglamukhi / Mahamrityu
     },
 
     createChatWidget: function () {
-      // 1. Launcher
-      const launcher = document.createElement("div");
+      // 1. Launcher Button (Fully Semantic & Accessible)
+      const launcher = document.createElement("button");
       launcher.id = "drishti-chat-launcher";
       launcher.className = "drishti-launcher";
+      launcher.setAttribute("type", "button");
+      launcher.setAttribute("aria-label", "दृष्टि AI ज्योतिष सहेली से पूछें - Open Vedic Astrology AI Chat");
+      launcher.setAttribute("aria-expanded", "false");
+      launcher.setAttribute("aria-controls", "drishti-chat-window");
       launcher.innerHTML = `
-        <div class="drishti-launcher-pulse"></div>
+        <div class="drishti-launcher-pulse" aria-hidden="true"></div>
         ${DRISHTI_AVATAR_SVG}
-        <div class="drishti-launcher-tooltip">
+        <div class="drishti-launcher-tooltip" aria-hidden="true">
           <span>🌸 दृष्टि से ज्योतिष पूछें (AI)</span>
         </div>
       `;
       document.body.appendChild(launcher);
 
-      // 2. Window
+      // 2. Window (Accessible Dialog)
       const win = document.createElement("div");
       win.id = "drishti-chat-window";
       win.className = "drishti-window";
+      win.setAttribute("role", "dialog");
+      win.setAttribute("aria-label", "दृष्टि AI वैदिक ज्योतिष संवाद - Drishti AI Vedic Astrology Chat");
       win.innerHTML = `
         <!-- Header -->
         <div class="drishti-header">
           <div class="drishti-header-left">
-            <div class="drishti-avatar-wrap">${DRISHTI_AVATAR_SVG}</div>
+            <div class="drishti-avatar-wrap" aria-hidden="true">${DRISHTI_AVATAR_SVG}</div>
             <div class="drishti-title">
               <h3>दृष्टि (Drishti) AI</h3>
-              <p><span style="width:7px; height:7px; background:#10B981; border-radius:50%; display:inline-block;"></span> वैदिक ज्योतिष सहेली</p>
+              <p><span style="width:7px; height:7px; background:#047857; border-radius:50%; display:inline-block;" aria-hidden="true"></span> वैदिक ज्योतिष सहेली</p>
             </div>
           </div>
           <div class="drishti-header-actions">
-            <div class="drishti-lang-toggle">
-              <button id="drishti-lang-hi" class="drishti-lang-btn active">हिन्दी</button>
-              <button id="drishti-lang-en" class="drishti-lang-btn">EN</button>
+            <div class="drishti-lang-toggle" role="group" aria-label="Language Selector">
+              <button id="drishti-lang-hi" class="drishti-lang-btn active" aria-label="Switch to Hindi">हिन्दी</button>
+              <button id="drishti-lang-en" class="drishti-lang-btn" aria-label="Switch to English">EN</button>
             </div>
-            <button class="drishti-btn-icon" id="drishti-btn-clear" title="रीसेट / Reset">🔄</button>
-            <button class="drishti-btn-icon" id="drishti-btn-close" title="बंद करें / Close">✕</button>
+            <button class="drishti-btn-icon" id="drishti-btn-clear" title="रीसेट / Reset" aria-label="रीसेट संवाद - Reset Conversation">🔄</button>
+            <button class="drishti-btn-icon" id="drishti-btn-close" title="बंद करें / Close" aria-label="संवाद बंद करें - Close Chat Window">✕</button>
           </div>
         </div>
 
         <!-- Timer Bar -->
         <div class="drishti-timer-bar">
-          <div id="drishti-timer-badge" class="drishti-timer-pill">
+          <div id="drishti-timer-badge" class="drishti-timer-pill" aria-label="निःशुल्क समय सीमा 5 मिनट">
             ⏱️ निःशुल्क: <strong>05:00</strong>
           </div>
-          <a href="https://wa.me/${SHASTRI_PHONE_CLEAN}?text=Pranam%20Shastri%20Ji%2C%20I%20want%20Drishti%20AI%20Premium%20Plan%20(Rs%20150/mo%20or%20Rs%201500/yr)." target="_blank" class="drishti-premium-badge">
+          <a href="https://wa.me/${SHASTRI_PHONE_CLEAN}?text=Pranam%20Shastri%20Ji%2C%20I%20want%20Drishti%20AI%20Premium%20Plan%20(Rs%20150/mo%20or%20Rs%201500/yr)." target="_blank" rel="noopener noreferrer" class="drishti-premium-badge" aria-label="Drishti AI Premium Plan WhatsApp">
             💎 प्रीमियम: ₹150/माह
           </a>
         </div>
 
         <!-- Suggestion Chips Bar -->
-        <div class="drishti-chips-bar" id="drishti-chips-bar"></div>
+        <div class="drishti-chips-bar" id="drishti-chips-bar" role="region" aria-label="Astrology Guidance Topics"></div>
 
         <!-- Message Body -->
-        <div class="drishti-body" id="drishti-messages-body"></div>
+        <div class="drishti-body" id="drishti-messages-body" role="log" aria-live="polite" aria-atomic="false"></div>
 
         <!-- Footer -->
         <div class="drishti-footer">
-          <div class="drishti-input-wrap">
-            <input type="text" id="drishti-input" class="drishti-input" placeholder="दृष्टि से अपने सितारे, भविष्य या उपाय पूछें..." autocomplete="off">
-            <button id="drishti-send" class="drishti-send-btn" title="Send">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <form class="drishti-input-wrap" onsubmit="return false;" role="search">
+            <label for="drishti-input" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">Ask Drishti AI your astrological question</label>
+            <input type="text" id="drishti-input" class="drishti-input" placeholder="दृष्टि से अपने सितारे, भविष्य या उपाय पूछें..." autocomplete="off" aria-label="Ask Drishti AI your astrological question">
+            <button type="button" id="drishti-send" class="drishti-send-btn" title="Send" aria-label="प्रश्न भेजें - Send Question">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
                 <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
               </svg>
             </button>
-          </div>
+          </form>
           <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.7rem;">
-            <a href="tel:${SHASTRI_PHONE_CLEAN}" style="color:#0B192C; font-weight:700; text-decoration:none;">
+            <a href="tel:${SHASTRI_PHONE_CLEAN}" style="color:#0B192C; font-weight:700; text-decoration:none;" aria-label="Call Shastri Amit Kumar Sharma">
               📞 शास्त्री जी: ${SHASTRI_PHONE}
             </a>
-            <a href="drishti-ai.html" style="color:#9F1239; font-weight:700; text-decoration:none;">
+            <a href="drishti-ai.html" style="color:#881337; font-weight:700; text-decoration:none;" aria-label="Open Full Drishti Studio">
               🌸 फुल स्टूडियो खोलें →
             </a>
           </div>
@@ -1269,7 +1276,9 @@ For in-depth Kundli reading, Dosh Nivaran, or sacred Maa Baglamukhi / Mahamrityu
 
     openWindow: function () {
       const win = document.getElementById("drishti-chat-window");
+      const launcher = document.getElementById("drishti-chat-launcher");
       win.classList.add("active");
+      if (launcher) launcher.setAttribute("aria-expanded", "true");
       this.isOpen = true;
       document.getElementById("drishti-input").focus();
 
@@ -1283,7 +1292,9 @@ For in-depth Kundli reading, Dosh Nivaran, or sacred Maa Baglamukhi / Mahamrityu
 
     closeWindow: function () {
       const win = document.getElementById("drishti-chat-window");
+      const launcher = document.getElementById("drishti-chat-launcher");
       win.classList.remove("active");
+      if (launcher) launcher.setAttribute("aria-expanded", "false");
       this.isOpen = false;
     },
 
