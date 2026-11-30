@@ -1,10 +1,4 @@
-﻿// ============================================================================
-// DIVYA DRISHTI SEO MASTER CATALOG
-// Domain: https://divyadrishtiastroai.in
-// Total Pages: 42 (Core, Tools, Rashis, Puja Services)
-// ============================================================================
-
-window.SEO_CATALOG = [
+﻿window.SEO_CATALOG = [
     {
         "id":  "index",
         "file":  "index.html",
@@ -42,6 +36,25 @@ window.SEO_CATALOG = [
         "priority":  "0.85",
         "changefreq":  "weekly",
         "schemaType":  "AboutPage"
+    },
+    {
+        "id":  "blog",
+        "file":  "blog.html",
+        "name":  "Vedic Blog (वैदिक ब्लॉग)",
+        "category":  "core",
+        "url":  "https://divyadrishtiastroai.in/blog.html",
+        "canonical":  "https://divyadrishtiastroai.in/blog.html",
+        "title":  "वैदिक ज्योतिष ब्लॉग व ज्ञान भंडार | Divya Drishti (दिव्य दृष्टि)",
+        "description":  "दिव्य दृष्टि प्रामाणिक वैदिक ज्योतिष ब्लॉग: जन्मकुंडली विश्लेषण, हस्तरेखा के गूढ़ रहस्य, ग्रह गोचर, शनि साढ़े साती, मांगलिक दोष और माँ बगलामुखी के अचूक वैदिक उपाय। 30+ वर्षों का अनुभव।",
+        "keywords":  "Vedic Astrology Blog, Kundli Yogas, Palmistry Secrets, Shani Sade Sati 2026, Baglamukhi Anushthan, Mangal Dosha Remedies, Shastri Amit Kumar Sharma",
+        "ogTitle":  "वैदिक ज्योतिष ब्लॉग व ज्ञान भंडार | Divya Drishti",
+        "ogDescription":  "प्रामाणिक वैदिक ज्योतिष ब्लॉग: कुंडली योग, हस्तरेखा रहस्य, ग्रह शांति व माँ बगलामुखी अनुष्ठान। शास्त्री अमित कुमार शर्मा के 30+ वर्षों के अनुभव पर आधारित।",
+        "ogImage":  "https://divyadrishtiastroai.in/images/Divya%20Drishti%20Astro%20Guide%20Banner.png",
+        "twitterCard":  "summary_large_image",
+        "robots":  "index, follow",
+        "priority":  "0.90",
+        "changefreq":  "daily",
+        "schemaType":  "Blog"
     },
     {
         "id":  "contact",
@@ -804,7 +817,3 @@ window.SEO_CATALOG = [
         "schemaType":  "Service"
     }
 ];
-
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = window.SEO_CATALOG;
-}
